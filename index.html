@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Discover fashion for women, men and kids at FASHION STOP.">
+  <title>FASHION STOP — Style for every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f5f0;
+      --white: #fffefa;
+      --ink: #24251f;
+      --muted: #77776e;
+      --line: #deddd5;
+      --red: #a43f32;
+      --red-dark: #813126;
+      --sage: #dce2d4;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.5 var(--sans); }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .announcement { min-height: 34px; display: grid; place-items: center; background: var(--ink); color: #f8f5ec; font-size: 10px; letter-spacing: 1.45px; text-transform: uppercase; }
+    .site-header { position: sticky; z-index: 5; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .header-main { min-height: 76px; max-width: 1440px; margin: auto; padding: 0 5.4%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+    .header-links, .header-actions { display: flex; align-items: center; gap: 27px; }
+    .header-links a { font-size: 12px; transition: color .2s; }
+    .header-links a:hover, .header-links a[aria-current="page"] { color: var(--red); }
+    .wordmark { justify-self: center; white-space: nowrap; font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: .3px; }
+    .wordmark span { color: var(--red); }
+    .header-actions { justify-content: flex-end; gap: 17px; }
+    .icon-button { position: relative; width: 38px; height: 38px; display: inline-grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+    .icon-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-button:hover { color: var(--red); }
+    .bag-count { position: absolute; top: 1px; right: 0; min-width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: white; font-size: 9px; }
+    .header-search { width: 158px; height: 36px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #aaa99f; }
+    .header-search svg { flex: none; width: 16px; stroke: var(--ink); fill: none; stroke-width: 1.6; }
+    .header-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 11px; }
+    .header-search input::placeholder { color: var(--muted); }
+    .mobile-search { display: none; }
+
+    .hero { position: relative; min-height: 400px; height: min(45vw, 510px); max-height: 510px; overflow: hidden; background: #c7b7a7; }
+    .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+    .hero::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgba(21,22,18,.56), rgba(21,22,18,.15) 57%, rgba(21,22,18,0)); }
+    .hero-copy { position: absolute; z-index: 1; top: 50%; left: max(8%, calc((100vw - 1280px)/2)); width: min(490px, 84%); color: white; transform: translateY(-50%); animation: arrive .65s ease-out both; }
+    .eyebrow { margin: 0 0 13px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+    .hero h1 { max-width: 460px; margin: 0; font: 500 clamp(40px, 5.3vw, 70px)/1.02 var(--serif); }
+    .hero-copy > p:not(.eyebrow) { margin: 17px 0 24px; font-size: 13px; }
+    .button-dark { min-height: 45px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ink); background: var(--ink); color: white; font-size: 11px; letter-spacing: .6px; cursor: pointer; transition: background .18s, color .18s; }
+    .button-dark:hover { background: transparent; color: var(--ink); }
+    .hero .button-dark { border-color: white; background: white; color: var(--ink); }
+    .hero .button-dark:hover { background: transparent; color: white; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(calc(-50% + 12px)); } to { opacity: 1; transform: translateY(-50%); } }
+
+    .shop { max-width: 1440px; margin: 0 auto; padding: 62px 5.4% 85px; scroll-margin-top: 94px; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+    .section-top h2 { margin: 0; font: 500 34px/1.12 var(--serif); }
+    .section-top p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .sort-wrap { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 11px; }
+    .sort-wrap select { padding: 8px 25px 8px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); outline: none; cursor: pointer; }
+    .shop-tools { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 25px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-button { min-height: 33px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: #55564e; font-size: 10px; cursor: pointer; transition: all .18s; }
+    .filter-button:hover { border-color: var(--ink); }
+    .filter-button.active { border-color: var(--ink); background: var(--ink); color: white; }
+    .result-count { flex: none; color: var(--muted); font-size: 11px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 19px; row-gap: 34px; }
+    .product-card { min-width: 0; animation: card-in .45s ease both; }
+    @keyframes card-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    .product-image-wrap { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #e7e2d9; }
+    .product-image { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .product-card:hover .product-image { transform: scale(1.035); }
+    .product-label { position: absolute; top: 12px; left: 12px; padding: 5px 8px; background: var(--white); font-size: 9px; letter-spacing: .7px; text-transform: uppercase; }
+    .favorite-button { position: absolute; top: 9px; right: 9px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,254,250,.92); cursor: pointer; }
+    .favorite-button svg { width: 17px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .favorite-button.is-favorite svg { fill: var(--red); stroke: var(--red); }
+    .product-info { padding: 12px 1px 0; }
+    .product-name-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .product-name { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .product-price { flex: none; font-size: 12px; }
+    .product-detail { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .swatches { display: flex; gap: 6px; margin-top: 9px; }
+    .swatch { width: 12px; height: 12px; border: 1px solid rgba(0,0,0,.13); border-radius: 50%; }
+    .quick-add { width: 100%; min-height: 37px; margin-top: 13px; border: 1px solid #bdbbb1; background: transparent; font-size: 10px; cursor: pointer; transition: all .18s; }
+    .quick-add:hover { border-color: var(--ink); background: var(--ink); color: white; }
+    .empty-state { grid-column: 1 / -1; padding: 70px 15px; text-align: center; color: var(--muted); }
+    .empty-state h3 { margin: 0 0 7px; color: var(--ink); font: 500 25px var(--serif); }
+
+    .editorial { min-height: 270px; display: grid; grid-template-columns: 1fr 1fr; background: var(--sage); }
+    .editorial-image { width: 100%; height: 100%; min-height: 270px; object-fit: cover; object-position: center 38%; }
+    .editorial-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px clamp(26px, 7vw, 110px); }
+    .editorial-copy .eyebrow { color: var(--red); }
+    .editorial-copy h2 { max-width: 380px; margin: 0; font: 500 clamp(28px, 3vw, 40px)/1.15 var(--serif); }
+    .editorial-copy p:not(.eyebrow) { max-width: 330px; margin: 12px 0 21px; color: #55574f; font-size: 12px; }
+    .site-footer { padding: 35px 5.4%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; background: var(--ink); color: #f3f0e8; font-size: 10px; }
+    .footer-mark { font: 500 19px var(--serif); }
+    .footer-note { color: #c4c2b8; }
+
+    .overlay { position: fixed; z-index: 10; inset: 0; background: rgba(22,22,19,.42); opacity: 0; visibility: hidden; transition: opacity .22s, visibility .22s; }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .bag-panel { position: absolute; top: 0; right: 0; width: min(440px, 100%); height: 100%; display: flex; flex-direction: column; background: var(--paper); transform: translateX(100%); transition: transform .28s ease; }
+    .overlay.open .bag-panel { transform: translateX(0); }
+    .bag-header { min-height: 68px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .bag-header h2 { margin: 0; font: 500 23px var(--serif); }
+    .bag-items { flex: 1; overflow-y: auto; padding: 10px 24px; }
+    .bag-empty { padding: 60px 12px; text-align: center; color: var(--muted); }
+    .bag-row { display: grid; grid-template-columns: 78px 1fr auto; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .bag-row img { width: 78px; height: 100px; object-fit: cover; background: #e7e2d9; }
+    .bag-product-name { margin: 2px 0 4px; font-size: 12px; }
+    .bag-product-size, .bag-product-price { color: var(--muted); font-size: 10px; }
+    .quantity-control { width: fit-content; display: flex; align-items: center; gap: 12px; margin-top: 11px; border: 1px solid var(--line); }
+    .quantity-control button { width: 27px; height: 25px; border: 0; background: transparent; cursor: pointer; }
+    .quantity-control span { font-size: 10px; }
+    .remove-button { align-self: start; padding: 3px; border: 0; background: transparent; color: var(--muted); font-size: 10px; text-decoration: underline; cursor: pointer; }
+    .bag-footer { padding: 18px 24px 24px; border-top: 1px solid var(--line); }
+    .subtotal-line { display: flex; justify-content: space-between; font-size: 13px; }
+    .shipping-note { margin: 6px 0 16px; color: var(--muted); font-size: 10px; }
+    .shipping-line, .total-line { margin-top: 8px; display: flex; justify-content: space-between; font-size: 12px; }
+    .total-line { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+    .checkout-button { width: 100%; }
+    .checkout-button:disabled { opacity: .45; cursor: not-allowed; }
+    .size-dialog { width: min(400px, calc(100% - 32px)); padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 18px 70px rgba(0,0,0,.22); }
+    .size-dialog::backdrop { background: rgba(22,22,19,.48); }
+    .size-dialog-inner { padding: 25px; }
+    .dialog-top { display: flex; justify-content: space-between; align-items: center; }
+    .dialog-top h2 { margin: 0; font: 500 24px var(--serif); }
+    .dialog-product { margin: 6px 0 20px; color: var(--muted); font-size: 11px; }
+    .size-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .size-option { min-height: 40px; border: 1px solid var(--line); background: transparent; font-size: 11px; cursor: pointer; }
+    .size-option:hover, .size-option.selected { border-color: var(--ink); background: var(--ink); color: white; }
+    .size-option:disabled { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+    .size-error { min-height: 17px; margin: 8px 0 10px; color: var(--red); font-size: 10px; }
+    .dialog-add { width: 100%; }
+    .checkout-dialog { width: min(520px, calc(100% - 32px)); max-height: min(760px, calc(100% - 32px)); overflow-y: auto; }
+    .checkout-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 12px; }
+    .checkout-field { min-width: 0; display: grid; gap: 5px; color: #55564e; font-size: 10px; }
+    .checkout-field.wide { grid-column: 1 / -1; }
+    .checkout-field input { width: 100%; min-height: 39px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0; outline: none; background: var(--white); color: var(--ink); font-size: 12px; }
+    .checkout-field input:focus { border-color: var(--ink); }
+    .payment-note { margin: 15px 0; padding: 11px 12px; background: var(--sage); color: #45473f; font-size: 11px; }
+    .checkout-submit { width: 100%; }
+    .checkout-error { min-height: 18px; margin: 7px 0 0; color: var(--red); font-size: 10px; }
+    .checkout-success { padding: 17px 0 5px; text-align: center; }
+    .checkout-success h3 { margin: 0 0 8px; font: 500 28px var(--serif); }
+    .checkout-success p { color: var(--muted); font-size: 12px; }
+    .checkout-success .button-dark { margin-top: 12px; }
+    [hidden] { display: none !important; }
+    .toast { position: fixed; z-index: 20; right: 22px; bottom: 22px; padding: 12px 17px; background: var(--ink); color: white; font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    body.lock-scroll { overflow: hidden; }
+
+    @media (max-width: 900px) {
+      .header-main { padding-inline: 4%; }
+      .header-links { gap: 17px; }
+      .header-search { width: 125px; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 15px; }
+      .shop { padding-inline: 4%; }
+    }
+    @media (max-width: 640px) {
+      .announcement { min-height: 30px; font-size: 9px; }
+      .header-main { min-height: 61px; padding-inline: 16px; grid-template-columns: 1fr auto; gap: 10px; }
+      .header-links { display: none; }
+      .wordmark { justify-self: start; font-size: 22px; }
+      .header-actions { gap: 8px; }
+      .header-search { display: none; }
+      .mobile-search { display: flex; width: 100%; height: 40px; padding: 0 17px; align-items: center; gap: 9px; border-top: 1px solid var(--line); }
+      .mobile-search svg { width: 16px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+      .mobile-search input { width: 100%; border: 0; outline: 0; background: transparent; font-size: 11px; }
+      .hero { min-height: 400px; height: 116vw; max-height: 510px; }
+      .hero-image { object-position: 58% center; }
+      .hero::after { background: linear-gradient(90deg, rgba(21,22,18,.53), rgba(21,22,18,.1)); }
+      .hero-copy { left: 23px; width: calc(100% - 46px); }
+      .hero h1 { max-width: 340px; font-size: clamp(41px, 12vw, 57px); }
+      .hero-copy > p:not(.eyebrow) { font-size: 12px; }
+      .shop { padding: 43px 16px 56px; scroll-margin-top: 102px; }
+      .section-top { align-items: flex-start; margin-bottom: 19px; }
+      .section-top h2 { font-size: 29px; }
+      .section-top p { font-size: 11px; }
+      .sort-wrap { gap: 4px; font-size: 0; }
+      .sort-wrap select { max-width: 115px; font-size: 10px; }
+      .shop-tools { align-items: flex-end; flex-direction: column; gap: 12px; margin-bottom: 19px; }
+      .filters { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; }
+      .filter-button { flex: none; }
+      .result-count { align-self: flex-end; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 11px; }
+      .product-label { top: 8px; left: 8px; padding: 4px 6px; font-size: 8px; }
+      .favorite-button { top: 6px; right: 6px; width: 30px; height: 30px; }
+      .product-name { font-size: 11px; }
+      .product-price { font-size: 11px; }
+      .product-detail { font-size: 9px; }
+      .quick-add { min-height: 35px; }
+      .editorial { grid-template-columns: 1fr; }
+      .editorial-image { min-height: 240px; max-height: 310px; }
+      .editorial-copy { padding: 31px 24px 37px; }
+      .site-footer { padding: 25px 19px; }
+      .checkout-form-grid { gap: 11px 9px; }
+      .size-dialog-inner { padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Complimentary shipping on orders over ₹5,000</div>
+  <header class="site-header">
+    <div class="header-main">
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="#shop" aria-current="page" data-category="All dresses">Shop</a>
+        <a href="#shop" data-category="New in">New in</a>
+        <a href="#shop" data-category="Occasion">Occasion</a>
+      </nav>
+      <a class="wordmark" href="#top" aria-label="FASHION STOP home">FASHION STOP</a>
+      <div class="header-actions">
+        <label class="header-search" aria-label="Search styles">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input class="search-input" type="search" placeholder="Find a style" autocomplete="off">
+        </label>
+        <button class="icon-button bag-open" type="button" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="bag-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+    <label class="mobile-search" aria-label="Search styles">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input class="search-input" type="search" placeholder="Find a style" autocomplete="off">
+    </label>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="The occasion collection">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=2000&q=85" alt="Model in a flowing dress in warm evening light" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="eyebrow">A little something to celebrate</p>
+        <h1>Made for your kind of occasion.</h1>
+        <p>Meet the dresses you will remember wearing.</p>
+        <a class="button-dark" href="#shop">Shop the collection</a>
+      </div>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <div class="section-top">
+        <div>
+          <h2 id="shop-title">Shop all styles</h2>
+          <p>Good things to wear, on repeat.</p>
+        </div>
+        <label class="sort-wrap">Sort by
+          <select id="sort-select" aria-label="Sort dresses">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" role="group" aria-label="Filter products by category">
+          <button class="filter-button active" type="button" data-category="All dresses">All styles</button>
+          <button class="filter-button" type="button" data-category="New in">New in</button>
+          <button class="filter-button" type="button" data-category="Everyday">Everyday</button>
+          <button class="filter-button" type="button" data-category="Occasion">Occasion</button>
+          <button class="filter-button" type="button" data-category="Workwear">Workwear</button>
+          <button class="filter-button" type="button" data-category="Vacation">Vacation</button>
+          <button class="filter-button" type="button" data-category="Wedding guest">Wedding guest</button>
+          <button class="filter-button" type="button" data-category="Evening">Evening</button>
+          <button class="filter-button" type="button" data-category="Weekend">Weekend</button>
+          <button class="filter-button" type="button" data-category="Sets">Sets</button>
+          <button class="filter-button" type="button" data-category="Indian wear">Indian wear</button>
+          <button class="filter-button" type="button" data-category="Kurta sets">Kurta sets</button>
+          <button class="filter-button" type="button" data-category="Sarees">Sarees</button>
+          <button class="filter-button" type="button" data-category="Lehengas">Lehengas</button>
+          <button class="filter-button" type="button" data-category="Men">Men</button>
+          <button class="filter-button" type="button" data-category="Kids">Kids</button>
+          <button class="filter-button" type="button" data-category="Last pieces">Last pieces</button>
+        </div>
+        <span class="result-count" aria-live="polite"></span>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="editorial" aria-label="Everyday favorites">
+      <img class="editorial-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=80" alt="A considered edit of colorful clothes ready to wear" loading="lazy">
+      <div class="editorial-copy">
+        <p class="eyebrow">The everyday, reimagined</p>
+        <h2>For wherever the day takes you.</h2>
+        <p>Easy shapes, lovely details, and pieces that feel like you.</p>
+        <a class="button-dark" href="#shop" data-shop-category="Everyday">Find your everyday dress</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="#top">FASHION STOP</a>
+    <span class="footer-note">Thoughtful dresses. Better days.</span>
+    <span class="footer-note">© 2026 FASHION STOP</span>
+  </footer>
+
+  <div class="overlay" id="bag-overlay" aria-hidden="true">
+    <aside class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+      <div class="bag-header">
+        <h2 id="bag-title">Your bag <span class="bag-count-text"></span></h2>
+        <button class="icon-button bag-close" type="button" aria-label="Close shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div class="bag-items" id="bag-items"></div>
+      <div class="bag-footer">
+        <div class="subtotal-line"><span>Subtotal</span><strong id="bag-subtotal">₹0</strong></div>
+        <div class="shipping-line"><span>Shipping</span><strong id="bag-shipping">₹0</strong></div>
+        <p class="shipping-note">Complimentary shipping on orders over ₹5,000.</p>
+        <div class="total-line"><span>Estimated total</span><strong id="bag-total">₹0</strong></div>
+        <button class="button-dark checkout-button" type="button">Continue to checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="size-dialog" id="size-dialog" aria-labelledby="size-title">
+    <div class="size-dialog-inner">
+      <div class="dialog-top">
+        <h2 id="size-title">Select a size</h2>
+        <button class="icon-button size-close" type="button" aria-label="Close size selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p class="dialog-product" id="dialog-product-name"></p>
+      <div class="size-options" role="group" aria-label="Available sizes"></div>
+      <p class="size-error" aria-live="polite"></p>
+      <button class="button-dark dialog-add" type="button">Add to bag</button>
+    </div>
+  </dialog>
+  <dialog class="size-dialog checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="size-dialog-inner">
+      <div class="dialog-top">
+        <h2 id="checkout-title">Delivery details</h2>
+        <button class="icon-button checkout-close" type="button" aria-label="Close checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <form id="checkout-form">
+        <div class="checkout-form-grid">
+          <label class="checkout-field wide">Full name<input name="name" autocomplete="name" required minlength="2" maxlength="120"></label>
+          <label class="checkout-field">Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label class="checkout-field">Phone<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25"></label>
+          <label class="checkout-field wide">Street address<input name="address" autocomplete="street-address" required minlength="5" maxlength="180"></label>
+          <label class="checkout-field">City<input name="city" autocomplete="address-level2" required minlength="2" maxlength="90"></label>
+          <label class="checkout-field">State / region<input name="region" autocomplete="address-level1" required minlength="2" maxlength="90"></label>
+          <label class="checkout-field">Postal code<input name="postalCode" autocomplete="postal-code" required minlength="3" maxlength="16"></label>
+        </div>
+        <input type="hidden" name="paymentMethod" value="cash_on_delivery">
+        <p class="payment-note">Cash on delivery. You will pay when your order arrives.</p>
+        <p class="checkout-error" aria-live="polite"></p>
+        <button class="button-dark checkout-submit" type="submit">Place order</button>
+      </form>
+      <div class="checkout-success" id="checkout-success" role="status" hidden>
+        <h3>Order placed, with thanks.</h3>
+        <p>Your confirmation number is <strong id="order-reference"></strong>.</p>
+        <p>Pay by cash when your order arrives.</p>
+        <button class="button-dark checkout-done" type="button">Continue shopping</button>
+      </div>
+    </div>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/store.js" defer></script>
+</body>
+</html>
